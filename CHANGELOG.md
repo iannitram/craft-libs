@@ -4,6 +4,12 @@ All crates share the workspace version. See [the versioning policy](docs/version
 
 ## Unreleased
 
+### craft-atomic: builds where 64-bit atomics are missing
+
+- Targets without 64-bit atomics (e.g. `armv6k-nintendo-3ds`) have no `std::sync::atomic::AtomicU64`, so
+  `temp_name` takes `AtomicU64` from portable-atomic on those targets, with its software fallback. The
+  public API is unchanged.
+
 ### craft-naming: file-name templates (new crate)
 
 - LightCraft's file-name template engine, moved here unchanged and no longer tied to its catalog: tokens
